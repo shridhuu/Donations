@@ -18,6 +18,16 @@ document.addEventListener('DOMContentLoaded', () => {
     rateNote: '1 USD \u2248 INR 90.00 (based on average deposit rate)',
     transactions: [
       {
+        date: '2026-11-30',
+        type: '+',
+        usd: 5.00,
+        inr: 450.00,
+        account: 'Crypto',
+        proxied: true,
+        donor: 'Hanlinascent',
+        note: 'Donation from Hanlinascent'
+      },
+      {
         date: '2026-11-27',
         type: '+',
         usd: 5.00,
