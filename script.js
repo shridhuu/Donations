@@ -19,6 +19,17 @@ document.addEventListener('DOMContentLoaded', () => {
     transactions: [
       {
         date: '2026-11-30',
+        dayDisplay: '01-30',
+        type: '-',
+        usd: 30.00,
+        inr: 2700.00,
+        account: 'Expenses',
+        proxied: false,
+        donor: null,
+        note: 'Monthly expenses (Nov 1-30)'
+      },
+      {
+        date: '2026-11-30',
         type: '+',
         usd: 5.00,
         inr: 450.00,
@@ -410,6 +421,7 @@ document.addEventListener('DOMContentLoaded', () => {
           monthIdx,
           monthName: MONTH_NAMES[monthIdx],
           dayNum,
+          dayDisplay: tx.dayDisplay ? String(tx.dayDisplay) : null,
           type: tx.type === '-' ? '-' : '+',
           usd: usdVal,
           inr: inrVal,
@@ -652,7 +664,7 @@ document.addEventListener('DOMContentLoaded', () => {
           const typeBadge = isOut
             ? '<span class="spec-price">Expense</span>'
             : '<span class="spec-badge-bought">Donation</span>';
-          const dayPadded = String(tx.dayNum).padStart(2, '0');
+          const dayPadded = escapeHtml(tx.dayDisplay || String(tx.dayNum).padStart(2, '0'));
 
           tbodyHtml += `
             <tr class="tx-row ${rowClass}">
