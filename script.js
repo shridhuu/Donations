@@ -14,9 +14,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const DEFAULT_TRANSACTIONS_DATA = {
     exchangeRate: 90.00,
     monthlyTarget: 50,
+    pcBase: 140,
+    pcBaseSince: '2026-12-06',
     pcTarget: 1000,
     rateNote: '1 USD \u2248 INR 90.00 (based on average deposit rate)',
     transactions: [
+      {
+        date: '2026-12-06',
+        type: '+',
+        usd: 1.00,
+        inr: 90.00,
+        account: 'Crypto',
+        proxied: true,
+        donor: 'Tx~MANO\u267E\uFE0F',
+        note: 'Donation from Tx~MANO\u267E\uFE0F'
+      },
       {
         date: '2026-12-06',
         type: '-',
@@ -25,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
         account: 'Expenses',
         proxied: false,
         donor: null,
-        note: 'Wifi + Internet Plan upgrade'
+        note: 'WiFi Plan Upgrade'
       },
       {
         date: '2026-11-30',
@@ -495,6 +507,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let monthlyInUsd = 0;
     let totalInUsd = 0;
+    const hasPcBase = rawData.pcBase !== undefined && rawData.pcBase !== null;
+    const pcBase = hasPcBase ? parseFloat(rawData.pcBase) : 0;
+    const pcBaseSince = rawData.pcBaseSince ? String(rawData.pcBaseSince) : '';
+    let pcDonationsIn = 0;
 
     // Group named donor contributions by YYYY-MM
     const monthlyDonorsMap = new Map();
@@ -504,6 +520,9 @@ document.addEventListener('DOMContentLoaded', () => {
       totalInUsd += tx.usd;
       if (tx.yearMonth === currentYearMonth) {
         monthlyInUsd += tx.usd;
+      }
+      if (hasPcBase && (!pcBaseSince || tx.date >= pcBaseSince)) {
+        pcDonationsIn += tx.usd;
       }
 
       if (tx.donor) {
@@ -517,6 +536,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const monthlyTarget = parseFloat(rawData.monthlyTarget || (monthlyCard && monthlyCard.getAttribute('data-target')) || '50');
     const pcTarget = parseFloat(rawData.pcTarget || (pcCard && pcCard.getAttribute('data-target')) || '1000');
+    const pcCurrentVal = hasPcBase ? (pcBase + pcDonationsIn) : totalInUsd;
 
     const monthlyLabelEl = document.getElementById('monthlyGoalLabel');
     if (monthlyLabelEl) {
@@ -524,7 +544,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     updateProgressCard(monthlyCard, monthlyInUsd, monthlyTarget);
-    updateProgressCard(pcCard, totalInUsd, pcTarget);
+    updateProgressCard(pcCard, pcCurrentVal, pcTarget);
 
     if (currentGrid && archiveContainer) {
       const sortedMonths = Array.from(monthlyDonorsMap.keys()).sort((a, b) => b.localeCompare(a));

@@ -1,9 +1,21 @@
 {
   "exchangeRate": 90.00,
   "monthlyTarget": 50,
+  "pcBase": 140,
+  "pcBaseSince": "2026-12-06",
   "pcTarget": 1000,
   "rateNote": "1 USD ≈ INR 90.00 (based on average deposit rate)",
   "transactions": [
+    {
+      "date": "2026-12-06",
+      "type": "+",
+      "usd": 1.00,
+      "inr": 90.00,
+      "account": "Crypto",
+      "proxied": true,
+      "donor": "Tx~MANO♾️",
+      "note": "Donation from Tx~MANO♾️"
+    },
     {
       "date": "2026-12-06",
       "type": "-",
@@ -12,7 +24,7 @@
       "account": "Expenses",
       "proxied": false,
       "donor": null,
-      "note": "Wifi + Internet Plan upgrade"
+      "note": "WiFi Plan Upgrade"
     },
     {
       "date": "2026-11-30",
