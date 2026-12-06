@@ -18,6 +18,16 @@ document.addEventListener('DOMContentLoaded', () => {
     rateNote: '1 USD \u2248 INR 90.00 (based on average deposit rate)',
     transactions: [
       {
+        date: '2026-12-06',
+        type: '-',
+        usd: 60.00,
+        inr: 5400.00,
+        account: 'Expenses',
+        proxied: false,
+        donor: null,
+        note: 'Wifi + Internet Plan upgrade'
+      },
+      {
         date: '2026-11-30',
         dayDisplay: '01-30',
         type: '-',
