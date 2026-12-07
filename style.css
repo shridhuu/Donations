@@ -610,6 +610,11 @@ body {
   transition: transform var(--transition-fast);
 }
 
+.pc-specs-disclosure[open] .summary-when-closed,
+.pc-specs-disclosure:not([open]) .summary-when-open {
+  display: none;
+}
+
 .pc-specs-disclosure[open] .summary-chevron {
   transform: rotate(180deg);
 }
