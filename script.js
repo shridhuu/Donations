@@ -20,6 +20,16 @@ document.addEventListener('DOMContentLoaded', () => {
     rateNote: '1 USD \u2248 INR 90.00 (based on average deposit rate)',
     transactions: [
       {
+        date: '2026-12-13',
+        type: '+',
+        usd: 10.00,
+        inr: 900.00,
+        account: 'UPI',
+        proxied: false,
+        donor: 'Poison God',
+        note: 'Donation from Poison God'
+      },
+      {
         date: '2026-12-06',
         type: '+',
         usd: 1.00,
