@@ -50,14 +50,14 @@
           <a href="index.html" class="nav-link active" aria-current="page">donate</a>
           <a href="transparency.html" class="nav-link">ledger</a>
           <a href="about.html" class="nav-link">about</a>
-          <a href="https://discord.gg/donghuacentral" target="_blank" rel="noopener" class="nav-link nav-link-ext" aria-label="Discord community (opens in new tab)">
+          <a href="https://discord.gg/nZwpEP78SG" target="_blank" rel="noopener" class="nav-link nav-link-ext" aria-label="Discord, join Shridhuu's Crib (opens in new tab)">
             <span>discord</span>
             <i data-lucide="arrow-up-right" class="nav-ext-icon" aria-hidden="true"></i>
           </a>
         </nav>
 
         <!-- Theme Toggle Button -->
-        <button id="theme-toggle" type="button" class="theme-toggle-btn" title="Cycle color theme" aria-label="Toggle color theme">
+        <button id="theme-toggle" type="button" class="theme-toggle-btn" title="Cycle color theme" aria-label="Dark theme. Switch to light">
           <i data-lucide="moon" id="theme-icon" aria-hidden="true"></i>
           <span id="theme-label">Dark</span>
         </button>
@@ -69,64 +69,72 @@
 
       <!-- Intro Panel Band -->
       <section class="panel-band" id="donate">
-        <div class="eyebrow">// Support Shridhuu</div>
         <h1 class="main-heading">Buy Me a Coffee.</h1>
         <p class="intro-desc">
-          Every donghua subtitle release stays free. If you want to help cover tools, the PC upgrade, and the hours behind each episode, pick any channel below. All donations and expenses are tracked publicly on the <a href="transparency.html" class="inline-link">transparency ledger</a>.
+          Help cover tools, hardware and the time behind each episode. Weekly releases are free. See the <a href="#perks" class="inline-link">supporter perks</a> for exclusive translations and requests.
         </p>
+        <div class="payment-links">
+          <a class="btn-contact primary-link" href="#payments"><i data-lucide="wallet" aria-hidden="true"></i>Crypto &amp; Binance</a>
+          <a class="btn-contact" href="#upi">UPI &amp; other</a>
+        </div>
       </section>
 
       <!-- Compact Side-by-Side Goals + Collapsible Hardware Breakdown -->
       <section class="goals-section" aria-label="Funding goals">
+        <div class="data-status">
+          <span id="ledgerStatus" role="status">Loading funding data…</span>
+          <button type="button" class="btn-action" id="retryLedger" hidden>Retry</button>
+          <a class="inline-link" href="transparency.html">View ledger</a>
+        </div>
         <div class="goals-grid">
           <!-- Monthly Goal Progress Card -->
-          <div class="progress-card" id="progressCard" data-current="11" data-target="50">
+          <div class="progress-card" id="progressCard">
             <div class="progress-header">
               <div class="progress-title-box">
                 <i data-lucide="target" aria-hidden="true"></i>
-                <span id="monthlyGoalLabel">December Goal</span>
+                <span id="monthlyGoalLabel">Monthly Goal</span>
               </div>
-              <span class="progress-amount">$11 / $50</span>
+              <span class="progress-amount">—</span>
             </div>
-            <div class="progress-track" role="progressbar" aria-label="Monthly donation goal" aria-valuenow="11" aria-valuemin="0" aria-valuemax="50">
-              <div class="progress-fill" style="width: 22%;"></div>
+            <div class="progress-track" role="progressbar" aria-label="Monthly donation goal">
+              <div class="progress-fill"></div>
             </div>
             <div class="progress-footer">
-              <span>Target Progress</span>
-              <span class="progress-percent">22%</span>
+              <span>Raised this month</span>
+              <span class="progress-percent">—</span>
             </div>
           </div>
 
           <!-- PC Upgrade Goal Progress Card -->
-          <div class="progress-card" id="pcProgressCard" data-current="151" data-target="1000">
+          <div class="progress-card" id="pcProgressCard">
             <div class="progress-header">
               <div class="progress-title-box">
                 <i data-lucide="cpu" aria-hidden="true"></i>
                 <span>PC Upgrade Goal</span>
               </div>
-              <span class="progress-amount">$151 / $1,000</span>
+              <span class="progress-amount">—</span>
             </div>
-            <div class="progress-track" role="progressbar" aria-label="PC upgrade donation goal" aria-valuenow="151" aria-valuemin="0" aria-valuemax="1000">
-              <div class="progress-fill" style="width: 15.1%;"></div>
+            <div class="progress-track" role="progressbar" aria-label="PC upgrade donation goal">
+              <div class="progress-fill"></div>
             </div>
             <div class="progress-footer">
-              <span>Target Progress</span>
-              <span class="progress-percent">15%</span>
+              <span>Total funding</span>
+              <span class="progress-percent">—</span>
             </div>
           </div>
         </div>
 
         <!-- Progressive Disclosure: Hardware Specs Breakdown (Zero Nested Cards) -->
-        <details class="pc-specs-disclosure" open>
+        <details class="pc-specs-disclosure">
           <summary class="pc-specs-summary">
             <span class="pc-specs-summary-left">
               <i data-lucide="hard-drive" aria-hidden="true"></i>
-              <span>Hardware Specifications &amp; Target Build</span>
-              <span class="spec-badge-bought">2 / 7 Parts Ready</span>
+              <span>PC build</span>
+              <span class="spec-badge-bought">2 / 7 ready</span>
             </span>
             <span class="pc-specs-summary-right">
-              <span class="summary-toggle-text summary-when-closed">View PC specs</span>
-              <span class="summary-toggle-text summary-when-open">Hide PC specs</span>
+              <span class="summary-toggle-text summary-when-closed">View specs</span>
+              <span class="summary-toggle-text summary-when-open">Hide specs</span>
               <i data-lucide="chevron-down" class="summary-chevron" aria-hidden="true"></i>
             </span>
           </summary>
@@ -248,7 +256,7 @@
       </section>
 
       <!-- Payment Methods Section -->
-      <section class="donate-section">
+      <section class="donate-section" id="payments">
         <div class="section-header-inline">
           <h2 class="section-title">Payment Methods</h2>
           <span class="network-warning-pill">
@@ -278,7 +286,7 @@
                 </div>
               </div>
               <div class="row-actions">
-                <button type="button" class="btn-action btn-copy" data-copy="1056725256" aria-label="Copy Binance Pay ID">
+                <button type="button" class="btn-action btn-copy" data-copy="1056725256" aria-label="Copy ID for Binance Pay">
                   <i data-lucide="copy" aria-hidden="true"></i>
                   <span>Copy ID</span>
                 </button>
@@ -487,15 +495,15 @@
         <div class="claim-perks-bar">
           <div class="claim-perks-text">
             <i data-lucide="badge-check" aria-hidden="true"></i>
-            <span><strong>Sent crypto?</strong> Wallet transfers are anonymous. DM your TXID or screenshot to <strong>@shridhuu</strong> on Discord to claim your Supporter Role, perks, and Hall of Fame credit.</span>
+            <span><strong>Sent crypto?</strong> Join the server, then message <strong>@shridhuu</strong> with your TXID or screenshot to claim your Discord role, perks and Hall of Fame credit.</span>
           </div>
-          <a href="https://discord.gg/donghuacentral" target="_blank" rel="noopener" class="btn-contact">
+          <a href="https://discord.gg/nZwpEP78SG" target="_blank" rel="noopener" class="btn-contact">
             <i data-lucide="message-square" aria-hidden="true"></i>
-            <span>DM on Discord</span>
+            <span>Join Shridhuu's Crib</span>
           </a>
         </div>
 
-        <div class="donate-group-label">UPI &amp; Direct Platforms</div>
+        <div class="donate-group-label" id="upi">UPI &amp; Direct Platforms</div>
         <div class="donate-rows-container">
 
           <!-- Row 7: UPI & Regional Methods (Active first!) -->
@@ -510,13 +518,13 @@
                     <span>UPI &amp; Other Methods</span>
                     <span class="spec-badge target-badge">India &amp; Global</span>
                   </div>
-                  <span class="row-desc-text">Message @shridhuu on Discord for direct UPI or regional payment options</span>
+                  <span class="row-desc-text">Join the server, then message @shridhuu for UPI or regional payment options.</span>
                 </div>
               </div>
               <div class="row-actions">
-                <a href="https://discord.gg/donghuacentral" target="_blank" rel="noopener" class="btn-contact">
+                <a href="https://discord.gg/nZwpEP78SG" target="_blank" rel="noopener" class="btn-contact">
                   <i data-lucide="message-square" aria-hidden="true"></i>
-                  <span>Ask on Discord</span>
+                  <span>Join Shridhuu's Crib</span>
                 </a>
               </div>
             </div>
@@ -544,7 +552,7 @@
       </section>
 
       <!-- Donator Perks Section -->
-      <section class="perks-section">
+      <section class="perks-section" id="perks">
         <h2 class="section-title">Donator Perks</h2>
 
         <div class="perks-grid">
@@ -646,198 +654,8 @@
       <section class="donators-section" id="donators">
         <h2 class="section-title" id="currentDonatorsHeading">Donators this month</h2>
 
-        <div class="donators-grid" id="currentDonatorsGrid">
-          <!-- Card 1: Poison God ($10) -->
-          <div class="donator-card top-backer">
-            <div class="donator-card-header">
-              <div class="donator-avatar avatar-gold">
-                <span>P</span>
-                <span class="avatar-crown"><i data-lucide="crown" aria-hidden="true"></i></span>
-              </div>
-              <div class="donator-meta">
-                <span class="donator-name">Poison God</span>
-                <span class="donator-badge badge-top"><i data-lucide="crown" aria-hidden="true"></i> Top Donator</span>
-              </div>
-              <span class="donator-amount">$10</span>
-            </div>
-            <div class="donator-footer">
-              <span class="donator-rank-tag rank-gold">#1 Top Supporter</span>
-              <span class="donator-date">December 2026</span>
-            </div>
-          </div>
-
-          <!-- Card 2: Tx~MANO♾️ ($1) -->
-          <div class="donator-card">
-            <div class="donator-card-header">
-              <div class="donator-avatar avatar-silver">
-                <span>T</span>
-              </div>
-              <div class="donator-meta">
-                <span class="donator-name">Tx~MANO♾️</span>
-                <span class="donator-badge badge-donator"><i data-lucide="heart" aria-hidden="true"></i> Donator</span>
-              </div>
-              <span class="donator-amount">$1</span>
-            </div>
-            <div class="donator-footer">
-              <span class="donator-rank-tag rank-silver">#2 Supporter</span>
-              <span class="donator-date">December 2026</span>
-            </div>
-          </div>
-
-          <!-- Card 3: Join The Showcase -->
-          <div class="donator-card join-showcase-card">
-            <div class="join-icon-box">
-              <i data-lucide="user-plus" aria-hidden="true"></i>
-            </div>
-            <div class="join-content">
-              <span class="join-title">Join The Showcase</span>
-              <p class="join-desc">
-                Include your Discord handle with your donation or DM @shridhuu to get featured here.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Previous Months Archive -->
-        <div id="archiveDonatorsContainer">
-          <div class="donators-archive">
-            <h3 class="section-title archive-heading">November Donators</h3>
-            <div class="donators-grid">
-              <!-- Card 1: DrunkenMoon ($100) -->
-              <div class="donator-card top-backer">
-                <div class="donator-card-header">
-                  <div class="donator-avatar avatar-gold">
-                    <span>D</span>
-                    <span class="avatar-crown"><i data-lucide="crown" aria-hidden="true"></i></span>
-                  </div>
-                  <div class="donator-meta">
-                    <span class="donator-name">DrunkenMoon</span>
-                    <span class="donator-badge badge-top"><i data-lucide="crown" aria-hidden="true"></i> Top Donator</span>
-                  </div>
-                  <span class="donator-amount">$100</span>
-                </div>
-                <div class="donator-footer">
-                  <span class="donator-rank-tag rank-gold">#1 Top Supporter</span>
-                  <span class="donator-date">November 2026</span>
-                </div>
-              </div>
-
-              <!-- Card 2: Tempershot ($15) -->
-              <div class="donator-card">
-                <div class="donator-card-header">
-                  <div class="donator-avatar avatar-silver">
-                    <span>T</span>
-                  </div>
-                  <div class="donator-meta">
-                    <span class="donator-name">Tempershot</span>
-                    <span class="donator-badge badge-donator"><i data-lucide="heart" aria-hidden="true"></i> Donator</span>
-                  </div>
-                  <span class="donator-amount">$15</span>
-                </div>
-                <div class="donator-footer">
-                  <span class="donator-rank-tag rank-silver">#2 Supporter</span>
-                  <span class="donator-date">November 2026</span>
-                </div>
-              </div>
-
-              <!-- Card 3: Hanlinascent ($10) -->
-              <div class="donator-card">
-                <div class="donator-card-header">
-                  <div class="donator-avatar avatar-bronze">
-                    <span>H</span>
-                  </div>
-                  <div class="donator-meta">
-                    <span class="donator-name">Hanlinascent</span>
-                    <span class="donator-badge badge-donator"><i data-lucide="heart" aria-hidden="true"></i> Donator</span>
-                  </div>
-                  <span class="donator-amount">$10</span>
-                </div>
-                <div class="donator-footer">
-                  <span class="donator-rank-tag rank-bronze">#3 Supporter</span>
-                  <span class="donator-date">November 2026</span>
-                </div>
-              </div>
-
-              <!-- Card 4: Tx~MANO♾️ ($1) -->
-              <div class="donator-card">
-                <div class="donator-card-header">
-                  <div class="donator-avatar">
-                    <span>T</span>
-                  </div>
-                  <div class="donator-meta">
-                    <span class="donator-name">Tx~MANO♾️</span>
-                    <span class="donator-badge badge-donator"><i data-lucide="heart" aria-hidden="true"></i> Donator</span>
-                  </div>
-                  <span class="donator-amount">$1</span>
-                </div>
-                <div class="donator-footer">
-                  <span class="donator-rank-tag rank-bronze">#4 Supporter</span>
-                  <span class="donator-date">November 2026</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="donators-archive">
-            <h3 class="section-title archive-heading">October Donators</h3>
-            <div class="donators-grid">
-              <!-- Card 1: X3r/Blade River King ($50) -->
-              <div class="donator-card top-backer">
-                <div class="donator-card-header">
-                  <div class="donator-avatar avatar-gold">
-                    <span>X</span>
-                    <span class="avatar-crown"><i data-lucide="crown" aria-hidden="true"></i></span>
-                  </div>
-                  <div class="donator-meta">
-                    <span class="donator-name">X3r/Blade River King</span>
-                    <span class="donator-badge badge-top"><i data-lucide="crown" aria-hidden="true"></i> Top Donator</span>
-                  </div>
-                  <span class="donator-amount">$50</span>
-                </div>
-                <div class="donator-footer">
-                  <span class="donator-rank-tag rank-gold">#1 Top Supporter</span>
-                  <span class="donator-date">October 2026</span>
-                </div>
-              </div>
-
-              <!-- Card 2: Tempershot ($40) -->
-              <div class="donator-card">
-                <div class="donator-card-header">
-                  <div class="donator-avatar avatar-silver">
-                    <span>T</span>
-                  </div>
-                  <div class="donator-meta">
-                    <span class="donator-name">Tempershot</span>
-                    <span class="donator-badge badge-donator"><i data-lucide="heart" aria-hidden="true"></i> Donator</span>
-                  </div>
-                  <span class="donator-amount">$40</span>
-                </div>
-                <div class="donator-footer">
-                  <span class="donator-rank-tag rank-silver">#2 Supporter</span>
-                  <span class="donator-date">October 2026</span>
-                </div>
-              </div>
-
-              <!-- Card 3: Lonewolf ($10) -->
-              <div class="donator-card">
-                <div class="donator-card-header">
-                  <div class="donator-avatar avatar-bronze">
-                    <span>L</span>
-                  </div>
-                  <div class="donator-meta">
-                    <span class="donator-name">Lonewolf</span>
-                    <span class="donator-badge badge-donator"><i data-lucide="heart" aria-hidden="true"></i> Donator</span>
-                  </div>
-                  <span class="donator-amount">$10</span>
-                </div>
-                <div class="donator-footer">
-                  <span class="donator-rank-tag rank-bronze">#3 Supporter</span>
-                  <span class="donator-date">October 2026</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div class="donators-grid" id="currentDonatorsGrid"></div>
+        <div id="archiveDonatorsContainer"></div>
       </section>
 
       <!-- Appreciation Closing Box (Full Border, No Side-Stripe) -->

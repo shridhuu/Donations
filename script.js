@@ -11,157 +11,17 @@ document.addEventListener('DOMContentLoaded', () => {
     'july', 'august', 'september', 'october', 'november', 'december'
   ];
 
-  const DEFAULT_TRANSACTIONS_DATA = {
-    exchangeRate: 90.00,
-    monthlyTarget: 50,
-    pcBase: 140,
-    pcBaseSince: '2026-12-06',
-    pcTarget: 1000,
-    rateNote: '1 USD \u2248 INR 90.00 (based on average deposit rate)',
-    transactions: [
-      {
-        date: '2026-12-13',
-        type: '+',
-        usd: 10.00,
-        inr: 900.00,
-        account: 'UPI',
-        proxied: false,
-        donor: 'Poison God',
-        note: 'Donation from Poison God'
-      },
-      {
-        date: '2026-12-06',
-        type: '+',
-        usd: 1.00,
-        inr: 90.00,
-        account: 'Crypto',
-        proxied: true,
-        donor: 'Tx~MANO\u267E\uFE0F',
-        note: 'Donation from Tx~MANO\u267E\uFE0F'
-      },
-      {
-        date: '2026-12-06',
-        type: '-',
-        usd: 60.00,
-        inr: 5400.00,
-        account: 'Expenses',
-        proxied: false,
-        donor: null,
-        note: 'WiFi Plan Upgrade'
-      },
-      {
-        date: '2026-11-30',
-        dayDisplay: '01-30',
-        type: '-',
-        usd: 30.00,
-        inr: 2700.00,
-        account: 'Expenses',
-        proxied: false,
-        donor: null,
-        note: 'Monthly expenses (Nov 1-30)'
-      },
-      {
-        date: '2026-11-30',
-        type: '+',
-        usd: 5.00,
-        inr: 450.00,
-        account: 'Crypto',
-        proxied: true,
-        donor: 'Hanlinascent',
-        note: 'Donation from Hanlinascent'
-      },
-      {
-        date: '2026-11-27',
-        type: '+',
-        usd: 5.00,
-        inr: 450.00,
-        account: 'Crypto',
-        proxied: true,
-        donor: 'Hanlinascent',
-        note: 'Donation from Hanlinascent'
-      },
-      {
-        date: '2026-11-13',
-        type: '+',
-        usd: 15.00,
-        inr: 1350.00,
-        account: 'Crypto',
-        proxied: true,
-        donor: 'Tempershot',
-        note: 'Donation from Tempershot'
-      },
-      {
-        date: '2026-11-10',
-        type: '+',
-        usd: 100.00,
-        inr: 9000.00,
-        account: 'Crypto',
-        proxied: true,
-        donor: 'DrunkenMoon',
-        note: 'Donation from DrunkenMoon'
-      },
-      {
-        date: '2026-11-01',
-        type: '+',
-        usd: 1.00,
-        inr: 90.00,
-        account: 'Crypto',
-        proxied: true,
-        donor: 'Tx~MANO\u267E\uFE0F',
-        note: 'Donation from Tx~MANO\u267E\uFE0F'
-      },
-      {
-        date: '2026-10-15',
-        type: '-',
-        usd: 120.00,
-        inr: 10800.00,
-        account: 'Hardware',
-        proxied: false,
-        donor: null,
-        note: '16GB DDR4 3200 MT/s RAM stick (PC Upgrade)'
-      },
-      {
-        date: '2026-10-02',
-        type: '+',
-        usd: 50.00,
-        inr: 4500.00,
-        account: 'Crypto',
-        proxied: true,
-        donor: 'X3r/Blade River King',
-        note: 'Donation from X3r/Blade River King'
-      },
-      {
-        date: '2026-10-02',
-        type: '+',
-        usd: 40.00,
-        inr: 3600.00,
-        account: 'Crypto',
-        proxied: true,
-        donor: 'Tempershot',
-        note: 'Donation from Tempershot'
-      },
-      {
-        date: '2026-10-01',
-        type: '+',
-        usd: 10.00,
-        inr: 900.00,
-        account: 'Crypto',
-        proxied: true,
-        donor: 'Lonewolf',
-        note: 'Donation from Lonewolf'
-      },
-      {
-        date: '2026-09-20',
-        type: '+',
-        usd: 20.00,
-        inr: 1800.00,
-        account: 'Crypto',
-        proxied: false,
-        donor: null,
-        note: 'Initial PC Upgrade Fund carry-over'
-      }
-    ]
-  };
+  async function fetchData(url) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    try {
+      const response = await fetch(url, { cache: 'no-cache', signal: controller.signal });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return await response.json();
+    } finally {
+      clearTimeout(timer);
+    }
+  }
 
   function refreshIcons() {
     if (window.lucide) {
@@ -184,7 +44,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const themeToggleBtn = document.getElementById('theme-toggle');
   const themeLabel = document.getElementById('theme-label');
   const htmlEl = document.documentElement;
-  let currentTheme = localStorage.getItem('fansub_theme') || 'dark';
+  let currentTheme = 'dark';
+  try {
+    const saved = localStorage.getItem('fansub_theme');
+    if (['dark', 'light', 'system'].includes(saved)) currentTheme = saved;
+  } catch {
+    // Storage is optional. Keep the preference for this page only.
+  }
 
   function applyTheme(theme) {
     let effectiveTheme = theme;
@@ -194,7 +60,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     htmlEl.setAttribute('data-theme', effectiveTheme);
-    localStorage.setItem('fansub_theme', theme);
+    try {
+      localStorage.setItem('fansub_theme', theme);
+    } catch {
+      // Some browsers allow reads but disallow writes.
+    }
 
     const themeColorMeta = document.querySelector('meta[name="theme-color"]');
     if (themeColorMeta) {
@@ -205,6 +75,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const iconName = theme === 'dark' ? 'moon' : (theme === 'light' ? 'sun' : 'monitor');
       const labelText = theme === 'dark' ? 'Dark' : (theme === 'light' ? 'Light' : 'System');
       themeLabel.textContent = labelText;
+      const next = { dark: 'light', light: 'system', system: 'dark' }[theme];
+      themeToggleBtn.setAttribute('aria-label', `${labelText} theme. Switch to ${next}`);
 
       const existingIcon = themeToggleBtn.querySelector('#theme-icon, svg');
       if (existingIcon) {
@@ -237,9 +109,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const toast = document.getElementById('toast');
   let toastTimeout;
 
-  function showToast(message) {
+  function showToast(message, isError = false) {
     if (!toast) return;
     toast.textContent = message;
+    toast.classList.toggle('error', isError);
     toast.classList.add('visible');
     clearTimeout(toastTimeout);
     toastTimeout = setTimeout(() => {
@@ -247,60 +120,62 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 2200);
   }
 
-  function handleCopySuccess(triggerEl) {
-    showToast('Copied to clipboard');
-    if (!triggerEl || !triggerEl.classList.contains('btn-copy')) return;
-
-    const span = triggerEl.querySelector('span');
-    const originalText = triggerEl.getAttribute('data-orig-label') || (span ? span.textContent : 'Copy');
-    triggerEl.setAttribute('data-orig-label', originalText);
-
-    triggerEl.classList.add('copied');
-    if (span) span.textContent = 'Copied';
-
-    setTimeout(() => {
-      triggerEl.classList.remove('copied');
-      if (span) span.textContent = originalText;
-    }, 1800);
-  }
-
-  function fallbackCopy(text, triggerEl) {
-    const textArea = document.createElement('textarea');
-    textArea.value = text;
-    textArea.style.position = 'fixed';
-    textArea.style.opacity = '0';
-    document.body.appendChild(textArea);
-    textArea.focus();
-    textArea.select();
+  function fallbackCopy(text, trigger) {
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.readOnly = true;
+    field.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(field);
     try {
-      document.execCommand('copy');
-      handleCopySuccess(triggerEl);
-    } catch (err) {
-      console.error('Clipboard copy failed:', err);
+      field.select();
+      return document.execCommand('copy');
+    } catch {
+      return false;
+    } finally {
+      field.remove();
+      trigger.focus({ preventScroll: true });
     }
-    document.body.removeChild(textArea);
   }
 
-  function copyToClipboard(text, triggerEl) {
-    if (!text) return;
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text)
-        .then(() => handleCopySuccess(triggerEl))
-        .catch(() => fallbackCopy(text, triggerEl));
-    } else {
-      fallbackCopy(text, triggerEl);
+  async function copyAddress(trigger) {
+    const row = trigger.closest('.donate-row');
+    const button = row.querySelector('.btn-copy');
+    const text = trigger.dataset.copy;
+    if (!text || row.hasAttribute('aria-busy')) return;
+    row.setAttribute('aria-busy', 'true');
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    } catch {
+      copied = fallbackCopy(text, trigger);
     }
+    row.removeAttribute('aria-busy');
+    row.parentElement.querySelector('.manual-copy')?.remove();
+    clearTimeout(button.resetTimer);
+    button.classList.toggle('copied', copied);
+    if (copied) {
+      showToast('Copied to clipboard');
+      button.resetTimer = setTimeout(() => button.classList.remove('copied'), 1800);
+      return;
+    }
+
+    const label = document.createElement('label');
+    label.className = 'manual-copy';
+    label.textContent = 'Copy failed. Select and copy this value manually.';
+    const field = document.createElement('textarea');
+    field.readOnly = true;
+    field.value = text;
+    field.rows = 2;
+    field.addEventListener('focus', () => field.select());
+    label.appendChild(field);
+    row.after(label);
+    showToast('Copy failed. Use the full value below.', true);
+    trigger.focus({ preventScroll: true });
   }
 
   document.querySelectorAll('[data-copy]').forEach(el => {
-    el.addEventListener('click', () => {
-      const address = el.getAttribute('data-copy');
-      const rowWrapper = el.closest('.donate-row');
-      const copyBtn = el.classList.contains('btn-copy')
-        ? el
-        : (rowWrapper ? rowWrapper.querySelector('.btn-copy') : el);
-      copyToClipboard(address, copyBtn);
-    });
+    el.addEventListener('click', () => copyAddress(el));
   });
 
   // --- 3. Accessible Inline QR Panels (Escape + Outside-Click Close) ---
@@ -390,8 +265,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (progressTrackEl) {
-      progressTrackEl.setAttribute('aria-valuenow', String(Math.round(currentVal)));
-      progressTrackEl.setAttribute('aria-valuemax', String(Math.round(targetVal)));
+      progressTrackEl.setAttribute('aria-valuenow', String(Math.min(currentVal, targetVal)));
+      progressTrackEl.setAttribute('aria-valuemax', String(targetVal));
+      progressTrackEl.setAttribute('aria-valuetext', progressAmountEl.textContent);
     }
 
     if (rawPercentage >= 100) {
@@ -411,12 +287,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  document.querySelectorAll('.progress-card').forEach(card => {
-    const currentVal = parseFloat(card.getAttribute('data-current') || '0');
-    const targetVal = parseFloat(card.getAttribute('data-target') || '100');
-    updateProgressCard(card, currentVal, targetVal);
-  });
-
   // --- 5. Shared Transactions Normalization & Single-Source Hydration ---
   function formatCurrency(val) {
     return Number(val || 0).toLocaleString('en-US', {
@@ -432,29 +302,37 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function normalizeTransactions(rawData) {
-    const rate = parseFloat(rawData.exchangeRate || 90.00);
-    const list = Array.isArray(rawData.transactions) ? rawData.transactions : [];
+    const rate = rawData.exchangeRate;
+    const list = rawData.transactions;
+    if (!Array.isArray(list) || !Number.isFinite(rate) || rate <= 0 ||
+        ![rawData.monthlyTarget, rawData.pcTarget].every(n => Number.isFinite(n) && n > 0)) {
+      throw new Error('Invalid ledger');
+    }
 
     return list
       .map(tx => {
-        const dateStr = String(tx.date || '2026-01-01');
-        const parts = dateStr.split('-');
-        const year = parts[0] || '2026';
-        const monthPart = parts[1] || '01';
-        const monthIdx = Math.max(0, Math.min(11, parseInt(monthPart, 10) - 1));
-        const dayNum = parseInt(parts[2] || '1', 10);
-        const usdVal = parseFloat(tx.usd || 0);
-        const inrVal = tx.inr !== undefined ? parseFloat(tx.inr) : usdVal * rate;
+        const dateStr = tx.date;
+        const usdVal = tx.usd;
+        const inrVal = tx.inr ?? usdVal * rate;
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr) ||
+            new Date(dateStr).toISOString().slice(0, 10) !== dateStr ||
+            !['+', '-'].includes(tx.type) || !Number.isFinite(usdVal) || usdVal < 0 ||
+            !Number.isFinite(inrVal) || inrVal < 0) {
+          throw new Error('Invalid transaction');
+        }
+        const [year, monthPart, day] = dateStr.split('-');
+        const monthIdx = Number(monthPart) - 1;
+        const dayNum = Number(day);
 
         return {
           date: dateStr,
           year,
-          yearMonth: `${year}-${monthPart.padStart(2, '0')}`,
+          yearMonth: `${year}-${monthPart}`,
           monthIdx,
           monthName: MONTH_NAMES[monthIdx],
           dayNum,
           dayDisplay: tx.dayDisplay ? String(tx.dayDisplay) : null,
-          type: tx.type === '-' ? '-' : '+',
+          type: tx.type,
           usd: usdVal,
           inr: inrVal,
           account: tx.account || 'Crypto',
@@ -501,7 +379,7 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
   }
 
-  function hydrateDonatePageFromLedger(rawData) {
+  function hydrateDonatePageFromLedger(rawData, txs) {
     const monthlyCard = document.getElementById('progressCard');
     const pcCard = document.getElementById('pcProgressCard');
     const currentGrid = document.getElementById('currentDonatorsGrid');
@@ -509,7 +387,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!monthlyCard && !pcCard && !currentGrid) return;
 
-    const txs = normalizeTransactions(rawData);
     const now = new Date();
     const currentYearMonth = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}`;
     const currentMonthTitle = MONTH_NAMES[now.getUTCMonth()];
@@ -544,8 +421,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    const monthlyTarget = parseFloat(rawData.monthlyTarget || (monthlyCard && monthlyCard.getAttribute('data-target')) || '50');
-    const pcTarget = parseFloat(rawData.pcTarget || (pcCard && pcCard.getAttribute('data-target')) || '1000');
+    const monthlyTarget = rawData.monthlyTarget;
+    const pcTarget = rawData.pcTarget;
     const pcCurrentVal = hasPcBase ? (pcBase + pcDonationsIn) : totalInUsd;
 
     const monthlyLabelEl = document.getElementById('monthlyGoalLabel');
@@ -630,9 +507,9 @@ document.addEventListener('DOMContentLoaded', () => {
     return sheetJsPromise;
   }
 
-  function renderTransparencyPage(rawData) {
+  function renderTransparencyPage(rawData, transactions) {
     if (!transactionsContainer) return;
-    allNormalizedTransactions = normalizeTransactions(rawData);
+    allNormalizedTransactions = transactions;
 
     let totalInUsd = 0;
     let totalOutUsd = 0;
@@ -680,7 +557,7 @@ document.addEventListener('DOMContentLoaded', () => {
       monthsMap.get(tx.monthName).push(tx);
     });
 
-    transactionsContainer.innerHTML = '';
+    transactionsContainer.textContent = transactions.length ? '' : 'No transactions recorded yet.';
 
     yearsMap.forEach((monthsMap, year) => {
       const yearBlock = document.createElement('div');
@@ -708,7 +585,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
           tbodyHtml += `
             <tr class="tx-row ${rowClass}">
-              <td class="col-date">${dayPadded}</td>
+              <td class="col-date" data-month="${monthLabel.slice(0, 3)}">${dayPadded}</td>
               <td class="col-type">${typeBadge}</td>
               <td class="col-usd">${signPrefix}$${formatCurrency(tx.usd)}</td>
               <td class="col-inr">${signPrefix}\u20B9${formatCurrency(tx.inr)}</td>
@@ -730,11 +607,11 @@ document.addEventListener('DOMContentLoaded', () => {
             <span class="spec-badge current-badge">${entryCount} ${entryCount === 1 ? 'Entry' : 'Entries'}</span>
           </div>
           <div class="export-actions-group">
-            <button type="button" class="btn-action export-btn" data-export-year="${escapeHtml(year)}" data-export-format="csv" aria-label="Export ${escapeHtml(year)} records as CSV">
+            <button type="button" class="btn-action export-btn" data-export-year="${escapeHtml(year)}" data-export-format="csv" aria-label="${escapeHtml(year)} CSV download">
               <i data-lucide="download" aria-hidden="true"></i>
               <span>${escapeHtml(year)} CSV</span>
             </button>
-            <button type="button" class="btn-action export-btn" data-export-year="${escapeHtml(year)}" data-export-format="xlsx" aria-label="Export ${escapeHtml(year)} records as XLSX">
+            <button type="button" class="btn-action export-btn" data-export-year="${escapeHtml(year)}" data-export-format="xlsx" aria-label="${escapeHtml(year)} XLSX download">
               <i data-lucide="file-spreadsheet" aria-hidden="true"></i>
               <span>${escapeHtml(year)} XLSX</span>
             </button>
@@ -770,13 +647,16 @@ document.addEventListener('DOMContentLoaded', () => {
       ? allNormalizedTransactions
       : allNormalizedTransactions.filter(tx => tx.year === String(yearFilter));
 
+    if (!filtered.length) return;
+
     const filenameBase = `shridhuu-transparency-${yearFilter === 'all' ? 'all-time' : yearFilter}`;
 
     if (format === 'xlsx') {
-      const labelSpan = btnEl ? btnEl.querySelector('span') : null;
-      const prevLabel = labelSpan ? labelSpan.textContent : '';
-      if (btnEl) btnEl.disabled = true;
-      if (labelSpan) labelSpan.textContent = 'Preparing...';
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.setAttribute('aria-busy', 'true');
+      }
+      showToast('Preparing spreadsheet…');
 
       try {
         const XLSX = await loadSheetJs();
@@ -798,8 +678,10 @@ document.addEventListener('DOMContentLoaded', () => {
       } catch (err) {
         console.warn('XLSX load failed, falling back to CSV:', err);
       } finally {
-        if (btnEl) btnEl.disabled = false;
-        if (labelSpan) labelSpan.textContent = prevLabel;
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.removeAttribute('aria-busy');
+        }
       }
     }
 
@@ -828,7 +710,7 @@ document.addEventListener('DOMContentLoaded', () => {
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    showToast(`Downloaded ${filenameBase}.csv`);
+    showToast(format === 'xlsx' ? 'Spreadsheet unavailable. Downloaded CSV instead.' : `Downloaded ${filenameBase}.csv`);
   }
 
   if (transactionsContainer) {
@@ -841,21 +723,40 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Hydrate Donate page & Transparency page from single source of truth
-  if (transactionsContainer || document.getElementById('progressCard') || document.getElementById('currentDonatorsGrid')) {
-    fetch('data/transactions.json', { cache: 'no-cache' })
-      .then(res => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
-      })
-      .then(data => {
-        hydrateDonatePageFromLedger(data);
-        renderTransparencyPage(data);
-      })
-      .catch(() => {
-        hydrateDonatePageFromLedger(DEFAULT_TRANSACTIONS_DATA);
-        renderTransparencyPage(DEFAULT_TRANSACTIONS_DATA);
+  // The Pages build leaves a dated, read-only snapshot in the HTML.
+  // Only a successfully loaded ledger can enable downloads.
+  const ledgerStatus = document.getElementById('ledgerStatus');
+  const retryLedger = document.getElementById('retryLedger');
+
+  async function loadLedger() {
+    retryLedger.disabled = true;
+    const snapshot = ledgerStatus.dataset.snapshot;
+    ledgerStatus.textContent = snapshot ? `Checking for updates · Snapshot ${snapshot}` : 'Loading funding data…';
+    try {
+      const data = await fetchData('data/transactions.json');
+      const transactions = normalizeTransactions(data);
+      hydrateDonatePageFromLedger(data, transactions);
+      renderTransparencyPage(data, transactions);
+      document.querySelectorAll('.export-btn').forEach(btn => {
+        btn.disabled = !transactions.length;
       });
+      ledgerStatus.textContent = transactions.length
+        ? `Latest entry · ${transactions[0].date} UTC`
+        : 'No transactions recorded yet.';
+      ledgerStatus.dataset.ready = 'true';
+      retryLedger.hidden = true;
+    } catch {
+      ledgerStatus.textContent = snapshot
+        ? `Update failed. Showing snapshot from ${snapshot}.`
+        : 'Could not load funding data.';
+      retryLedger.disabled = false;
+      retryLedger.hidden = false;
+    }
+  }
+
+  if (ledgerStatus) {
+    retryLedger.addEventListener('click', loadLedger);
+    loadLedger();
   }
 
   // --- 7. Schedule Page Controller (Rollover Fix, Local Day Clarity, Accessible Tabs) ---
@@ -876,13 +777,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const SHORT_WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const UTC_DAY_KEYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
     const ONE_HOUR_MS = 3600000;
-    const ONE_WEEK_MS = 7 * 86400000;
 
     let scheduleData = [];
     let activeDay = '';
     let countdownInterval = null;
 
-    const currentUtcDayKey = UTC_DAY_KEYS[new Date().getUTCDay()];
+    let currentUtcDayKey = UTC_DAY_KEYS[new Date().getUTCDay()];
+    const nextRelease = document.getElementById('nextRelease');
+    const scheduleStatus = document.getElementById('scheduleStatus');
+    let nextChange = Infinity;
 
     // Populate local timezone badge
     const localTzBadge = document.getElementById('localTzBadge');
@@ -906,6 +809,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const targetDayNum = DAY_NAMES[dayKey];
       if (targetDayNum === undefined) return null;
 
+      if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(utcTimeStr)) throw new Error('Invalid release time');
       const [targetHours, targetMinutes] = utcTimeStr.split(':').map(Number);
       const now = new Date();
 
@@ -949,21 +853,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function formatCountdown(targetTimestamp) {
-      if (!targetTimestamp) return { text: 'Non-weekly', isNow: false, nextTimestamp: null };
-
-      let ts = targetTimestamp;
-      const nowMs = Date.now();
-      let diffMs = ts - nowMs;
-
-      // Advance past expired 1-hour release windows so "Releasing now" never gets stuck
-      while (diffMs < -ONE_HOUR_MS) {
-        ts += ONE_WEEK_MS;
-        diffMs = ts - nowMs;
-      }
-
-      if (diffMs <= 0 && diffMs >= -ONE_HOUR_MS) {
-        return { text: 'Releasing now', isNow: true, nextTimestamp: ts };
-      }
+      if (!targetTimestamp) return { text: 'Non-weekly', isNow: false };
+      const diffMs = targetTimestamp - Date.now();
+      if (diffMs <= 0) return { text: 'Releasing now', isNow: true };
 
       const totalSeconds = Math.floor(diffMs / 1000);
       const days = Math.floor(totalSeconds / 86400);
@@ -971,25 +863,50 @@ document.addEventListener('DOMContentLoaded', () => {
       const minutes = Math.floor((totalSeconds % 3600) / 60);
       const seconds = totalSeconds % 60;
 
-      if (days > 0) return { text: `in ${days}d ${hours}h`, isNow: false, nextTimestamp: ts };
-      if (hours > 0) return { text: `in ${hours}h ${minutes}m`, isNow: false, nextTimestamp: ts };
-      if (minutes > 0) return { text: `in ${minutes}m ${seconds}s`, isNow: false, nextTimestamp: ts };
-      return { text: `in ${seconds}s`, isNow: false, nextTimestamp: ts };
+      if (days > 0) return { text: `in ${days}d ${hours}h`, isNow: false };
+      if (hours > 0) return { text: `in ${hours}h ${minutes}m`, isNow: false };
+      if (minutes > 0) return { text: `in ${minutes}m ${seconds}s`, isNow: false };
+      return { text: `in ${seconds}s`, isNow: false };
+    }
+
+    function updateNextRelease() {
+      const slots = scheduleData
+        .filter(show => show.status !== 'rest' && show.status !== 'completed')
+        .map(show => ({ show, date: calculateNextReleaseDate(show.day, show.releaseTimeUTC) }))
+        .filter(slot => slot.date)
+        .sort((a, b) => a.date - b.date);
+
+      nextRelease.hidden = !slots.length;
+      if (!slots.length) return;
+      const { date, show } = slots[0];
+      const others = slots.filter(slot => +slot.date === +date).length - 1;
+      const isNow = date.getTime() <= Date.now();
+      nextChange = date.getTime() + (isNow ? ONE_HOUR_MS + 1 : 0);
+      const label = document.createElement('strong');
+      label.textContent = isNow ? 'Releasing now' : 'Up next';
+      const time = document.createElement('span');
+      time.textContent = formatLocalSlot(show.day, show.releaseTimeUTC, true);
+      nextRelease.replaceChildren(label, ` ${show.show}${others ? ` + ${others} more` : ''} `, time);
     }
 
     function updateCountdowns() {
-      const countdownElements = scheduleGrid.querySelectorAll('[data-target-timestamp]');
-      countdownElements.forEach(el => {
-        const timestamp = parseInt(el.getAttribute('data-target-timestamp'), 10);
-        if (!timestamp) return;
-
-        const { text, isNow, nextTimestamp } = formatCountdown(timestamp);
-        if (nextTimestamp && nextTimestamp !== timestamp) {
-          el.setAttribute('data-target-timestamp', String(nextTimestamp));
-        }
-
-        const textSpan = el.querySelector('.countdown-text');
-        if (textSpan) textSpan.textContent = text;
+      const today = UTC_DAY_KEYS[new Date().getUTCDay()];
+      if (today !== currentUtcDayKey) {
+        currentUtcDayKey = today;
+        const dot = dayTabsContainer.querySelector('.day-dot');
+        const tab = document.getElementById(`tab-${today}`);
+        if (dot && tab) tab.appendChild(dot);
+        else dot?.remove();
+      }
+      // Recalculate local times and sort All Week again at slot boundaries.
+      if (Date.now() >= nextChange) {
+        renderScheduleGrid();
+        return;
+      }
+      scheduleGrid.querySelectorAll('[data-target-timestamp]').forEach(el => {
+        const { text, isNow } = formatCountdown(Number(el.dataset.targetTimestamp));
+        const span = el.querySelector('.countdown-text');
+        if (span.textContent !== text) span.textContent = text;
         el.classList.toggle('releasing-now', isNow);
       });
     }
@@ -1007,6 +924,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       renderScheduleGrid();
+      scheduleStatus.textContent = `${day === 'all' ? 'All week' : day} · ${scheduleGrid.querySelectorAll('article').length} entries`;
     }
 
     function renderDayTabs(availableDays) {
@@ -1028,7 +946,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const labelText = day === 'all'
           ? 'All Week'
           : (day === 'nonweekly' ? 'Non-weekly' : day.charAt(0).toUpperCase() + day.slice(1));
-        btn.textContent = labelText;
+        const full = document.createElement('span');
+        full.className = 'day-full';
+        full.textContent = labelText;
+        const short = document.createElement('span');
+        short.className = 'day-short';
+        short.textContent = day === 'all' ? 'All week' : day === 'nonweekly' ? 'Other' : labelText.slice(0, 3);
+        btn.append(full, short);
+        btn.title = labelText;
 
         if (day === currentUtcDayKey) {
           const dot = document.createElement('span');
@@ -1066,6 +991,7 @@ document.addEventListener('DOMContentLoaded', () => {
         countdownInterval = null;
       }
 
+      updateNextRelease();
       scheduleGrid.setAttribute('aria-labelledby', `tab-${activeDay}`);
 
       let filteredShows = activeDay === 'all'
@@ -1185,13 +1111,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function loadSchedule() {
-      fetch('data/schedule.json', { cache: 'no-cache' })
-        .then(response => {
-          if (!response.ok) throw new Error(`HTTP ${response.status}`);
-          return response.json();
-        })
+      const retry = document.getElementById('retryScheduleBtn');
+      if (retry) retry.disabled = true;
+      fetchData('data/schedule.json')
         .then(data => {
-          scheduleData = Array.isArray(data) ? data : [];
+          if (!Array.isArray(data)) throw new Error('Invalid schedule');
+          scheduleData = data;
           const presentDays = new Set(scheduleData.map(s => (s.day || '').toLowerCase()));
           const availableDays = DAY_ORDER.filter(day => presentDays.has(day));
 
@@ -1210,8 +1135,10 @@ document.addEventListener('DOMContentLoaded', () => {
           activeDay = availableDays.includes(currentUtcDayKey) ? currentUtcDayKey : availableDays[0];
           renderDayTabs(availableDays);
           renderScheduleGrid();
+          if (retry) document.getElementById(`tab-${activeDay}`).focus();
         })
         .catch(() => {
+          scheduleStatus.textContent = 'Could not load the schedule.';
           scheduleGrid.innerHTML = `
             <div class="schedule-error">
               <i data-lucide="alert-triangle" aria-hidden="true"></i>

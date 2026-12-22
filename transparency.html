@@ -49,14 +49,14 @@
           <a href="index.html" class="nav-link">donate</a>
           <a href="transparency.html" class="nav-link active" aria-current="page">ledger</a>
           <a href="about.html" class="nav-link">about</a>
-          <a href="https://discord.gg/donghuacentral" target="_blank" rel="noopener" class="nav-link nav-link-ext" aria-label="Discord community (opens in new tab)">
+          <a href="https://discord.gg/nZwpEP78SG" target="_blank" rel="noopener" class="nav-link nav-link-ext" aria-label="Discord, join Shridhuu's Crib (opens in new tab)">
             <span>discord</span>
             <i data-lucide="arrow-up-right" class="nav-ext-icon" aria-hidden="true"></i>
           </a>
         </nav>
 
         <!-- Theme Toggle Button -->
-        <button id="theme-toggle" type="button" class="theme-toggle-btn" title="Cycle color theme" aria-label="Toggle color theme">
+        <button id="theme-toggle" type="button" class="theme-toggle-btn" title="Cycle color theme" aria-label="Dark theme. Switch to light">
           <i data-lucide="moon" id="theme-icon" aria-hidden="true"></i>
           <span id="theme-label">Dark</span>
         </button>
@@ -68,11 +68,10 @@
 
       <!-- Intro Panel Band -->
       <section class="panel-band" id="transparency">
-        <div class="eyebrow">// Financial Log</div>
         <h1 class="main-heading">Transparency &amp; Ledger.</h1>
         <p class="intro-desc">
           Every donation received and hardware or operational expense is logged chronologically below. Export any year or all-time records in CSV or XLSX format. Questions? Reach out on
-          <a href="https://discord.gg/donghuacentral" target="_blank" rel="noopener" class="inline-link">Discord</a>.
+          <a href="https://discord.gg/nZwpEP78SG" target="_blank" rel="noopener" class="inline-link">Discord</a>.
         </p>
       </section>
 
@@ -83,22 +82,25 @@
           <div class="perk-header">
             <span class="perk-icon-wrapper"><i data-lucide="wallet" aria-hidden="true"></i></span>
             <span>Current Balance</span>
-            <span class="spec-badge target-badge" style="margin-left: auto;">Live Ledger</span>
+          </div>
+          <div class="data-status">
+            <span id="ledgerStatus" role="status">Loading funding data…</span>
+            <button type="button" class="btn-action" id="retryLedger" hidden>Retry</button>
           </div>
           <div class="balance-metrics-split">
             <div class="balance-metric-col">
               <span class="spec-key">USD Balance</span>
-              <span class="balance-big-val" id="balanceUsd">$47.00</span>
+              <span class="balance-big-val" id="balanceUsd">—</span>
             </div>
             <div class="balance-metric-col">
               <span class="spec-key">INR Equivalent</span>
-              <span class="balance-big-val balance-inr-val" id="balanceInr">&#8377;4,230.00</span>
+              <span class="balance-big-val balance-inr-val" id="balanceInr">—</span>
             </div>
           </div>
           <div class="balance-totals-row">
-            <span class="tag-pill">Total In: <strong class="text-in" id="totalInUsd">+$257.00</strong></span>
-            <span class="tag-pill">Total Out: <strong class="text-out" id="totalOutUsd">-$210.00</strong></span>
-            <span class="balance-rate-pill" id="balanceRateNote">1 USD &approx; ₹90.00</span>
+            <span class="tag-pill">Total In: <strong class="text-in" id="totalInUsd">—</strong></span>
+            <span class="tag-pill">Total Out: <strong class="text-out" id="totalOutUsd">—</strong></span>
+            <span class="balance-rate-pill" id="balanceRateNote">—</span>
           </div>
         </div>
 
@@ -119,7 +121,7 @@
             </li>
             <li>
               <i data-lucide="check" class="check-icon" aria-hidden="true"></i>
-              <span>Crypto and UPI funds go directly toward the <a href="index.html#pcProgressCard" class="inline-link">PC Upgrade Goal</a> and subbing tools.</span>
+              <span>The <a href="index.html#pcProgressCard" class="inline-link">PC upgrade total</a> includes prior funding and new contributions. The balance here deducts expenses.</span>
             </li>
           </ul>
         </div>
@@ -131,11 +133,11 @@
           <h2 class="section-title" style="margin-bottom: 0;">Transaction Records</h2>
           <div class="export-actions-group">
             <span class="export-label">Export All-Time:</span>
-            <button type="button" class="btn-action export-btn" data-export-year="all" data-export-format="csv" aria-label="Export all-time records as CSV">
+            <button type="button" class="btn-action export-btn" data-export-year="all" data-export-format="csv" disabled aria-label="Download CSV for all years">
               <i data-lucide="download" aria-hidden="true"></i>
               <span>Download CSV</span>
             </button>
-            <button type="button" class="btn-action export-btn" data-export-year="all" data-export-format="xlsx" aria-label="Export all-time records as XLSX">
+            <button type="button" class="btn-action export-btn" data-export-year="all" data-export-format="xlsx" disabled aria-label="Download XLSX for all years">
               <i data-lucide="file-spreadsheet" aria-hidden="true"></i>
               <span>Download XLSX</span>
             </button>
@@ -143,182 +145,7 @@
         </div>
 
         <!-- Pre-rendered for instant view + hydrated by script.js -->
-        <div id="transactionsContainer">
-          <div class="ledger-year-card">
-            <div class="ledger-year-header">
-              <div class="ledger-year-title">
-                <i data-lucide="calendar" aria-hidden="true"></i>
-                <span>2026 Ledger</span>
-                <span class="spec-badge current-badge">14 Entries</span>
-              </div>
-              <div class="export-actions-group">
-                <button type="button" class="btn-action export-btn" data-export-year="2026" data-export-format="csv" aria-label="Export 2026 records as CSV">
-                  <i data-lucide="download" aria-hidden="true"></i>
-                  <span>2026 CSV</span>
-                </button>
-                <button type="button" class="btn-action export-btn" data-export-year="2026" data-export-format="xlsx" aria-label="Export 2026 records as XLSX">
-                  <i data-lucide="file-spreadsheet" aria-hidden="true"></i>
-                  <span>2026 XLSX</span>
-                </button>
-              </div>
-            </div>
-            <div class="tx-table-wrapper">
-              <table class="tx-table">
-                <thead>
-                  <tr>
-                    <th scope="col" class="col-date">Day</th>
-                    <th scope="col" class="col-type">Type</th>
-                    <th scope="col" class="col-usd">USD</th>
-                    <th scope="col" class="col-inr">INR</th>
-                    <th scope="col" class="col-account">Channel</th>
-                    <th scope="col" class="col-note">Description</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <!-- December 2026 -->
-                  <tr class="tx-month-row">
-                    <td colspan="6">
-                      <span class="month-row-label"><span class="month-chevron">&gt;</span> December 2026</span>
-                    </td>
-                  </tr>
-                  <tr class="tx-row tx-positive">
-                    <td class="col-date">13</td>
-                    <td class="col-type"><span class="spec-badge-bought">Donation</span></td>
-                    <td class="col-usd">+$10.00</td>
-                    <td class="col-inr">+&#8377;900.00</td>
-                    <td class="col-account"><span class="tag-pill">UPI</span></td>
-                    <td class="col-note">Donation from Poison God</td>
-                  </tr>
-                  <tr class="tx-row tx-positive">
-                    <td class="col-date">06</td>
-                    <td class="col-type"><span class="spec-badge-bought">Donation</span></td>
-                    <td class="col-usd">+$1.00</td>
-                    <td class="col-inr">+&#8377;90.00</td>
-                    <td class="col-account"><span class="tag-pill">Crypto</span></td>
-                    <td class="col-note">Donation from Tx~MANO♾️</td>
-                  </tr>
-                  <tr class="tx-row tx-negative">
-                    <td class="col-date">06</td>
-                    <td class="col-type"><span class="spec-price">Expense</span></td>
-                    <td class="col-usd">-$60.00</td>
-                    <td class="col-inr">-&#8377;5,400.00</td>
-                    <td class="col-account"><span class="tag-pill">Expenses</span></td>
-                    <td class="col-note">WiFi Plan Upgrade</td>
-                  </tr>
-
-                  <!-- November 2026 -->
-                  <tr class="tx-month-row">
-                    <td colspan="6">
-                      <span class="month-row-label"><span class="month-chevron">&gt;</span> November 2026</span>
-                    </td>
-                  </tr>
-                  <tr class="tx-row tx-negative">
-                    <td class="col-date">01-30</td>
-                    <td class="col-type"><span class="spec-price">Expense</span></td>
-                    <td class="col-usd">-$30.00</td>
-                    <td class="col-inr">-&#8377;2,700.00</td>
-                    <td class="col-account"><span class="tag-pill">Expenses</span></td>
-                    <td class="col-note">Monthly expenses (Nov 1-30)</td>
-                  </tr>
-                  <tr class="tx-row tx-positive">
-                    <td class="col-date">30</td>
-                    <td class="col-type"><span class="spec-badge-bought">Donation</span></td>
-                    <td class="col-usd">+$5.00</td>
-                    <td class="col-inr">+&#8377;450.00</td>
-                    <td class="col-account"><span class="tag-pill">Crypto</span></td>
-                    <td class="col-note">Donation from Hanlinascent</td>
-                  </tr>
-                  <tr class="tx-row tx-positive">
-                    <td class="col-date">27</td>
-                    <td class="col-type"><span class="spec-badge-bought">Donation</span></td>
-                    <td class="col-usd">+$5.00</td>
-                    <td class="col-inr">+&#8377;450.00</td>
-                    <td class="col-account"><span class="tag-pill">Crypto</span></td>
-                    <td class="col-note">Donation from Hanlinascent</td>
-                  </tr>
-                  <tr class="tx-row tx-positive">
-                    <td class="col-date">13</td>
-                    <td class="col-type"><span class="spec-badge-bought">Donation</span></td>
-                    <td class="col-usd">+$15.00</td>
-                    <td class="col-inr">+&#8377;1,350.00</td>
-                    <td class="col-account"><span class="tag-pill">Crypto</span></td>
-                    <td class="col-note">Donation from Tempershot</td>
-                  </tr>
-                  <tr class="tx-row tx-positive">
-                    <td class="col-date">10</td>
-                    <td class="col-type"><span class="spec-badge-bought">Donation</span></td>
-                    <td class="col-usd">+$100.00</td>
-                    <td class="col-inr">+&#8377;9,000.00</td>
-                    <td class="col-account"><span class="tag-pill">Crypto</span></td>
-                    <td class="col-note">Donation from DrunkenMoon</td>
-                  </tr>
-                  <tr class="tx-row tx-positive">
-                    <td class="col-date">01</td>
-                    <td class="col-type"><span class="spec-badge-bought">Donation</span></td>
-                    <td class="col-usd">+$1.00</td>
-                    <td class="col-inr">+&#8377;90.00</td>
-                    <td class="col-account"><span class="tag-pill">Crypto</span></td>
-                    <td class="col-note">Donation from Tx~MANO♾️</td>
-                  </tr>
-
-                  <!-- October 2026 -->
-                  <tr class="tx-month-row">
-                    <td colspan="6">
-                      <span class="month-row-label"><span class="month-chevron">&gt;</span> October 2026</span>
-                    </td>
-                  </tr>
-                  <tr class="tx-row tx-negative">
-                    <td class="col-date">15</td>
-                    <td class="col-type"><span class="spec-price">Expense</span></td>
-                    <td class="col-usd">-$120.00</td>
-                    <td class="col-inr">-&#8377;10,800.00</td>
-                    <td class="col-account"><span class="tag-pill">Hardware</span></td>
-                    <td class="col-note">16GB DDR4 3200 MT/s RAM stick (PC Upgrade)</td>
-                  </tr>
-                  <tr class="tx-row tx-positive">
-                    <td class="col-date">02</td>
-                    <td class="col-type"><span class="spec-badge-bought">Donation</span></td>
-                    <td class="col-usd">+$50.00</td>
-                    <td class="col-inr">+&#8377;4,500.00</td>
-                    <td class="col-account"><span class="tag-pill">Crypto</span></td>
-                    <td class="col-note">Donation from X3r/Blade River King</td>
-                  </tr>
-                  <tr class="tx-row tx-positive">
-                    <td class="col-date">02</td>
-                    <td class="col-type"><span class="spec-badge-bought">Donation</span></td>
-                    <td class="col-usd">+$40.00</td>
-                    <td class="col-inr">+&#8377;3,600.00</td>
-                    <td class="col-account"><span class="tag-pill">Crypto</span></td>
-                    <td class="col-note">Donation from Tempershot</td>
-                  </tr>
-                  <tr class="tx-row tx-positive">
-                    <td class="col-date">01</td>
-                    <td class="col-type"><span class="spec-badge-bought">Donation</span></td>
-                    <td class="col-usd">+$10.00</td>
-                    <td class="col-inr">+&#8377;900.00</td>
-                    <td class="col-account"><span class="tag-pill">Crypto</span></td>
-                    <td class="col-note">Donation from Lonewolf</td>
-                  </tr>
-
-                  <!-- September 2026 -->
-                  <tr class="tx-month-row">
-                    <td colspan="6">
-                      <span class="month-row-label"><span class="month-chevron">&gt;</span> September 2026</span>
-                    </td>
-                  </tr>
-                  <tr class="tx-row tx-positive">
-                    <td class="col-date">20</td>
-                    <td class="col-type"><span class="spec-badge-bought">Donation</span></td>
-                    <td class="col-usd">+$20.00</td>
-                    <td class="col-inr">+&#8377;1,800.00</td>
-                    <td class="col-account"><span class="tag-pill">Crypto</span></td>
-                    <td class="col-note">Initial PC Upgrade Fund carry-over</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
+        <div id="transactionsContainer"></div>
       </section>
 
     </main>
