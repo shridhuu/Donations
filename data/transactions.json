@@ -7,6 +7,16 @@
   "rateNote": "1 USD ≈ INR 90.00 (based on average deposit rate)",
   "transactions": [
     {
+      "date": "2026-12-22",
+      "type": "-",
+      "usd": 12.00,
+      "inr": 1080.00,
+      "account": "Expenses",
+      "proxied": false,
+      "donor": null,
+      "note": "Recharge"
+    },
+    {
       "date": "2026-12-13",
       "type": "+",
       "usd": 10.00,
