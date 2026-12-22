@@ -1966,6 +1966,23 @@ body {
 /* ==========================================================
    ABOUT PAGE STYLES
    ========================================================== */
+.profile-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.profile-heading img {
+  width: clamp(4rem, 12vw, 5.5rem);
+  height: auto;
+  border-radius: 50%;
+  border: 1px solid var(--border-highlight);
+}
+
+.profile-heading h1 {
+  margin: 0;
+}
+
 .about-section {
   margin-bottom: var(--space-2xl);
 }

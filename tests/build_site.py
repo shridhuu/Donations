@@ -17,7 +17,7 @@ OUTPUT = Path("_site")
 BASE = "https://site.test/"
 INVITE = "https://discord.gg/nZwpEP78SG"
 PAGES = ("index.html", "about.html", "schedule.html", "transparency.html")
-ASSETS = ("style.css", "script.js", "favicon.svg", "data/transactions.json", "data/schedule.json")
+ASSETS = ("style.css", "script.js", "favicon.svg", "shridhuu.jpg", "data/transactions.json", "data/schedule.json")
 
 
 def check_schedule():
