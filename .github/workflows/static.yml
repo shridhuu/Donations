@@ -22,12 +22,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying static files
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  # Build and validate static site in its own job so re-running a failed deploy
+  # never re-uploads a duplicate github-pages artifact into the same run.
+  build:
     runs-on: ubuntu-latest
+    outputs:
+      artifact_name: ${{ steps.artifact_meta.outputs.name }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -42,10 +42,24 @@ jobs:
           python tests/build_site.py
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Set artifact name
+        id: artifact_meta
+        run: echo "name=github-pages-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
+          name: ${{ steps.artifact_meta.outputs.name }}
           path: '_site'
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact_name }}
