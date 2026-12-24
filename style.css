@@ -801,16 +801,20 @@ details[open] > summary .summary-chevron {
   margin-bottom: var(--space-2xl);
 }
 
+.network-warning-pill,
+.gift-region {
+  align-items: center;
+  color: var(--status-gold-fg);
+  background: var(--status-gold-bg);
+  border: 1px solid var(--status-gold-border);
+}
+
 .network-warning-pill {
   display: inline-flex;
-  align-items: center;
   gap: 0.4rem;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--status-gold-fg);
-  background: var(--status-gold-bg);
-  border: 1px solid var(--status-gold-border);
   padding: 0.25rem 0.65rem;
   border-radius: 999px;
 }
@@ -1119,6 +1123,21 @@ summary.donate-row {
   border-top: 0;
   border-radius: 0 0 var(--radius-md) var(--radius-md);
   padding: 1rem 1.15rem;
+}
+
+.gift-region {
+  display: flex;
+  gap: var(--space-xs);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.8rem;
+  margin-bottom: var(--space-md);
+  font: 500 0.875rem/1.5 var(--font-sans);
+}
+
+.gift-region svg {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
 }
 
 .gift-checks {
