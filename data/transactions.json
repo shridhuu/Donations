@@ -7,6 +7,26 @@
   "rateNote": "1 USD ≈ INR 90.00 (based on average deposit rate)",
   "transactions": [
     {
+      "date": "2026-12-24",
+      "type": "+",
+      "usd": 42.00,
+      "inr": 3780.00,
+      "account": "Crypto",
+      "proxied": false,
+      "donor": "Lionsheart85",
+      "note": "Donation from Lionsheart85"
+    },
+    {
+      "date": "2026-12-24",
+      "type": "+",
+      "usd": 10.00,
+      "inr": 900.00,
+      "account": "Crypto",
+      "proxied": false,
+      "donor": "Hanlinascent",
+      "note": "Donation from Hanlinascent"
+    },
+    {
       "date": "2026-12-22",
       "type": "-",
       "usd": 12.00,
