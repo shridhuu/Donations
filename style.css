@@ -1100,6 +1100,56 @@ body {
   margin-top: 1.25rem;
 }
 
+.gift-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-lg);
+  padding: 1.15rem;
+  font-size: 0.95rem;
+}
+
+.gift-checks {
+  margin-top: var(--space-2xs);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.gift-stores {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-block: var(--space-md);
+}
+
+.gift-stores .inline-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-left: var(--space-xs);
+  font-size: 0.875rem;
+}
+
+.gift-delivery {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  border-top: 1px solid var(--border-color);
+  padding-top: var(--space-md);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.gift-delivery svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  color: var(--text-muted);
+}
+
 .data-status .inline-link {
   margin-left: auto;
 }
@@ -2624,14 +2674,16 @@ body {
     gap: 0.4rem;
   }
 
-  .payment-links .btn-contact {
-    flex: 1 0 auto;
+  .payment-links .btn-contact,
+  .gift-stores .btn-contact {
+    flex: 1 1 auto;
     padding-inline: 0.55rem;
+    min-height: 44px;
     white-space: normal;
   }
 
-  .payment-links .primary-link {
-    flex: 1.5 0 auto;
+  .gift-panel {
+    padding: var(--space-md);
   }
 
   .payment-links {
@@ -2747,6 +2799,28 @@ body {
     right: 1rem;
     bottom: 1rem;
     text-align: center;
+  }
+}
+
+@media (max-width: 29rem) {
+  .payment-links .primary-link {
+    flex-basis: 100%;
+  }
+
+  .gift-stores .btn-contact {
+    padding-inline: 0.35rem;
+    gap: var(--space-2xs);
+  }
+}
+
+@media (max-width: 35rem) {
+  .gift-stores .inline-link {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .gift-stores {
+    margin-bottom: var(--space-xs);
   }
 }
 

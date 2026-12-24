@@ -77,6 +77,15 @@ def build_and_check(page):
             else:
                 internal.append((dest.path or name, dest.fragment))
         if name == "index.html":
+            page.click('.payment-links a[href="#gift-cards"]')
+            stores = page.locator("#gift-cards .gift-stores a")
+            assert stores.evaluate_all("links => links.map(link => link.href)") == [
+                "https://www.g2a.com/best-deals/binance-gift-cards",
+                "https://www.kinguin.net/campaign/crypto-gift-cards",
+                "https://www.eneba.com/store/binance-gift-cards",
+                "https://www.binance.com/en/gift-card/merchant",
+            ]
+            assert page.locator("#gift-cards .gift-delivery a").get_attribute("href") == INVITE
             rows = page.locator(".donate-row-wrapper:has(.btn-qr)")
             assert rows.count() == 6
             for row in rows.all():
