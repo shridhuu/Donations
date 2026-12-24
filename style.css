@@ -862,9 +862,12 @@ details[open] > summary .summary-chevron {
   background: var(--bg-card-hover);
 }
 
+.donate-row-wrapper.qr-active .donate-row {
+  border-color: var(--accent-color);
+}
+
 .donate-row-wrapper.qr-active .donate-row,
 .donate-row-wrapper[open] > summary {
-  border-color: var(--accent-color);
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
 }
@@ -1125,10 +1128,64 @@ summary.donate-row {
 }
 
 .gift-stores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.5rem, 5vw, 3.5rem);
+}
+
+.gift-stores .row-label {
+  justify-content: space-between;
+  margin-bottom: var(--space-xs);
+}
+
+.gift-stores time {
+  font: 400 0.8rem var(--font-sans);
+  color: var(--text-muted);
+}
+
+.gift-others {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  column-gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.gift-stores a:not(.btn-contact) {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-xs);
+  gap: 0.4rem;
+  min-height: 44px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.gift-stores a:not(.btn-contact):hover {
+  color: var(--accent-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.gift-stores svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.gift-prices a + a {
+  border-top: 1px solid var(--border-color);
+}
+
+.gift-prices span {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.gift-prices a:first-child span {
+  color: var(--status-emerald-fg);
 }
 
 .gift-delivery {
@@ -2673,8 +2730,7 @@ summary.donate-row {
     gap: 0.4rem;
   }
 
-  .payment-links .btn-contact,
-  .gift-stores .btn-contact {
+  .payment-links .btn-contact {
     flex: 1 1 auto;
     padding-inline: 0.55rem;
     min-height: 44px;
@@ -2683,6 +2739,17 @@ summary.donate-row {
 
   .gift-panel {
     padding: var(--space-md);
+  }
+
+  .gift-stores {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .gift-stores .btn-contact {
+    width: 100%;
+    white-space: normal;
+    margin-bottom: var(--space-xs);
   }
 
   .payment-links {
@@ -2803,17 +2870,6 @@ summary.donate-row {
 
 @media (max-width: 29rem) {
   .payment-links .primary-link {
-    flex-basis: 100%;
-  }
-
-  .gift-stores .btn-contact {
-    padding-inline: 0.35rem;
-    gap: var(--space-2xs);
-  }
-}
-
-@media (max-width: 35rem) {
-  .gift-stores .primary-link {
     flex-basis: 100%;
   }
 }

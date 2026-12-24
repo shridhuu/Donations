@@ -81,18 +81,29 @@ def build_and_check(page):
             page.click('.payment-links a[href="#gift-cards"]')
             summary = page.locator("#gift-cards summary")
             stores = page.locator("#gift-cards .gift-stores a")
-            assert stores.first.is_hidden()
-            summary.click()
             assert stores.first.is_visible()
             assert stores.evaluate_all("links => links.map(link => link.href)") == [
-                "https://www.binance.com/en-IN/gift-card/merchant",
+                "https://tokenstore.io/in/en/binance/binance-usdt-gift-card-675",
+                "https://baxity.com/item/binance-20usdt",
+                "https://ar-pay.com/en/binance",
+                "https://arabgiftcard.com/",
                 "https://www.g2a.com/best-deals/binance-gift-cards",
-                "https://www.kinguin.net/campaign/crypto-gift-cards",
-                "https://www.eneba.com/store/binance-gift-cards",
+                "https://coinsmarket-lb.com/",
+                "https://egycards.com/shop/categories/payment-cards",
+                "https://fleximart.ae/product-category/binance/",
+                "https://giftycode.com/product-category/wallets/binance-usdt/",
+                "https://moogold.com/product/binance-gift-card/",
+                "https://c-trx.com/",
+                "https://www.binance.com/en-IN/gift-card/merchant",
             ]
+            prices = page.locator(".gift-prices span").all_text_contents()
+            amounts = [float(price.split("$")[-1]) for price in prices]
+            assert amounts and amounts == sorted(amounts)
             assert page.locator("#gift-cards .gift-delivery a").get_attribute("href") == INVITE
             summary.press("Enter")
             assert stores.first.is_hidden()
+            summary.click()
+            assert stores.first.is_visible()
             rows = page.locator(".donate-row-wrapper:has(.btn-qr)")
             assert rows.count() == 6
             for row in rows.all():
