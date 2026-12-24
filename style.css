@@ -546,7 +546,7 @@ body {
   transition: background-color var(--transition-fast);
 }
 
-.pc-specs-summary::-webkit-details-marker {
+summary::-webkit-details-marker {
   display: none;
 }
 
@@ -587,12 +587,12 @@ body {
   transition: transform var(--transition-fast);
 }
 
-.pc-specs-disclosure[open] .summary-when-closed,
-.pc-specs-disclosure:not([open]) .summary-when-open {
+details[open] > summary .summary-when-closed,
+details:not([open]) > summary .summary-when-open {
   display: none;
 }
 
-.pc-specs-disclosure[open] .summary-chevron {
+details[open] > summary .summary-chevron {
   transform: rotate(180deg);
 }
 
@@ -862,7 +862,8 @@ body {
   background: var(--bg-card-hover);
 }
 
-.donate-row-wrapper.qr-active .donate-row {
+.donate-row-wrapper.qr-active .donate-row,
+.donate-row-wrapper[open] > summary {
   border-color: var(--accent-color);
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
@@ -1100,17 +1101,25 @@ body {
   margin-top: 1.25rem;
 }
 
+#gift-cards {
+  scroll-margin-top: 1.8rem;
+}
+
+summary.donate-row {
+  cursor: pointer;
+  list-style: none;
+}
+
 .gift-panel {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  margin-bottom: var(--space-lg);
-  padding: 1.15rem;
-  font-size: 0.95rem;
+  border-top: 0;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  padding: 1rem 1.15rem;
 }
 
 .gift-checks {
-  margin-top: var(--space-2xs);
+  margin: var(--space-xs) 0 var(--space-md);
   color: var(--text-muted);
   font-size: 0.875rem;
 }
@@ -1120,16 +1129,6 @@ body {
   align-items: center;
   flex-wrap: wrap;
   gap: var(--space-xs);
-  margin-block: var(--space-md);
-}
-
-.gift-stores .inline-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  margin-left: var(--space-xs);
-  font-size: 0.875rem;
 }
 
 .gift-delivery {
@@ -2814,13 +2813,8 @@ body {
 }
 
 @media (max-width: 35rem) {
-  .gift-stores .inline-link {
-    width: 100%;
-    margin-left: 0;
-  }
-
-  .gift-stores {
-    margin-bottom: var(--space-xs);
+  .gift-stores .primary-link {
+    flex-basis: 100%;
   }
 }
 

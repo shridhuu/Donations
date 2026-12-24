@@ -8,6 +8,7 @@ import json
 import re
 import shutil
 from datetime import datetime, timezone
+from hashlib import sha256
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -35,7 +36,7 @@ def check_schedule():
 def serve_asset(route):
     # Render local files only. Remote scripts must never modify the published HTML.
     url = route.request.url
-    name = url.removeprefix(BASE)
+    name = url.removeprefix(BASE).partition("?")[0]
     if url.startswith(BASE) and name in PAGES + ASSETS:
         route.fulfill(path=OUTPUT / name)
     else:
@@ -52,7 +53,7 @@ def snapshot(page, name):
         document.querySelectorAll('.export-btn').forEach(b => b.disabled = true);
     }""", datetime.now(timezone.utc).strftime("%Y-%m-%d UTC"))
     # Preserve the original head, scripts and header. Only pre-render the main region.
-    source = Path(name).read_text(encoding="utf8")
+    source = (OUTPUT / name).read_text(encoding="utf8")
     start = source.index('<main ')
     end = source.index('</main>', start) + len('</main>')
     rendered = page.locator("main").evaluate("el => el.outerHTML")
@@ -78,14 +79,20 @@ def build_and_check(page):
                 internal.append((dest.path or name, dest.fragment))
         if name == "index.html":
             page.click('.payment-links a[href="#gift-cards"]')
+            summary = page.locator("#gift-cards summary")
             stores = page.locator("#gift-cards .gift-stores a")
+            assert stores.first.is_hidden()
+            summary.click()
+            assert stores.first.is_visible()
             assert stores.evaluate_all("links => links.map(link => link.href)") == [
+                "https://www.binance.com/en-IN/gift-card/merchant",
                 "https://www.g2a.com/best-deals/binance-gift-cards",
                 "https://www.kinguin.net/campaign/crypto-gift-cards",
                 "https://www.eneba.com/store/binance-gift-cards",
-                "https://www.binance.com/en/gift-card/merchant",
             ]
             assert page.locator("#gift-cards .gift-delivery a").get_attribute("href") == INVITE
+            summary.press("Enter")
+            assert stores.first.is_hidden()
             rows = page.locator(".donate-row-wrapper:has(.btn-qr)")
             assert rows.count() == 6
             for row in rows.all():
@@ -147,8 +154,14 @@ def check_failures(page):
 if __name__ == "__main__":
     check_schedule()
     (OUTPUT / "data").mkdir(parents=True, exist_ok=True)
-    for filename in PAGES + ASSETS:
+    for filename in ASSETS:
         shutil.copyfile(filename, OUTPUT / filename)
+    # Give each stylesheet revision a fresh URL for returning visitors.
+    version = sha256((OUTPUT / "style.css").read_bytes()).hexdigest()[:12]
+    for filename in PAGES:
+        html = Path(filename).read_text(encoding="utf8")
+        html = html.replace('href="style.css"', f'href="style.css?v={version}"')
+        (OUTPUT / filename).write_text(html, encoding="utf8")
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         page = browser.new_page(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
