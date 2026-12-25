@@ -29,6 +29,8 @@ def check_schedule():
     for show in shows:
         assert show["show"].strip() and show["day"] in days, show
         slot = show.get("releaseTimeUTC")
+        if show["status"] == "completed":
+            assert not slot and "Weekly" not in show.get("tags", []), show
         if slot or (show["day"] != "nonweekly" and show["status"] == "ongoing"):
             assert re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", slot or ""), show
 
@@ -162,6 +164,10 @@ def check_failures(page):
         page.locator(".day-tab-btn.active").focus()
         page.keyboard.press("End")
         assert page.locator("#tab-all").get_attribute("aria-selected") == "true"
+        shows = json.loads((OUTPUT / "data/schedule.json").read_text(encoding="utf8"))
+        finished = page.locator(".schedule-card.completed")
+        assert finished.count() == sum(show["status"] == "completed" for show in shows)
+        assert finished.locator(".schedule-time-box, [data-target-timestamp]").count() == 0
 
 
 if __name__ == "__main__":

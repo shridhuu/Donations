@@ -90,24 +90,24 @@
     "status": "ongoing"
   },
   {
+    "id": "dao-of-the-bizarre-immortal-sat",
+    "show": "Dao of the Bizarre Immortal",
+    "image": "https://image.tmdb.org/t/p/w185/wykPq7U3KZoeE1G1qp6Ub3KynQg.jpg",
+    "day": "saturday",
+    "releaseTimeUTC": "15:30",
+    "note": "Releases 3-6h after raws (may delay if busy)",
+    "tags": ["Softsubs", "Weekly", "1080p", "4K"],
+    "status": "ongoing"
+  },
+  {
     "id": "battle-through-the-heavens-sat",
     "show": "Battle Through the Heavens",
     "image": "https://image.tmdb.org/t/p/w185/oyoahIcdamTXwjIaL3CqZ1v5CLl.jpg",
     "day": "saturday",
-    "releaseTimeUTC": "15:30",
-    "note": "Releases 3-6h after raws (may delay if busy)",
-    "tags": ["Softsubs", "Weekly", "1080p HBR", "4K"],
-    "status": "ongoing"
-  },
-  {
-    "id": "golden-curse-sun",
-    "show": "Golden Curse",
-    "image": "https://image.tmdb.org/t/p/w185/mCrTWs2VDsg4cV7j12ykJeDG85a.jpg",
-    "day": "sunday",
-    "releaseTimeUTC": "15:30",
-    "note": "Releases 3-6h after raws (may delay if busy)",
-    "tags": ["Softsubs", "Weekly", "1080p", "4K", "4K Dolby Vision"],
-    "status": "ongoing"
+    "releaseTimeUTC": "",
+    "note": "",
+    "tags": ["Softsubs", "1080p HBR", "4K"],
+    "status": "completed"
   },
   {
     "id": "renegade-immortal-sun",
@@ -118,5 +118,15 @@
     "note": "Releases 3-6h after raws (may delay if busy)",
     "tags": ["Softsubs", "Weekly", "1080p", "4K"],
     "status": "ongoing"
+  },
+  {
+    "id": "golden-curse-sun",
+    "show": "Golden Curse (Season 1)",
+    "image": "https://image.tmdb.org/t/p/w185/mCrTWs2VDsg4cV7j12ykJeDG85a.jpg",
+    "day": "sunday",
+    "releaseTimeUTC": "",
+    "note": "",
+    "tags": ["Softsubs", "1080p", "4K", "4K Dolby Vision"],
+    "status": "completed"
   }
 ]

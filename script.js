@@ -1031,10 +1031,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const localTimeFormatted = isRest
           ? 'Rest Day'
           : (show.releaseTimeUTC ? formatLocalSlot(show.day, show.releaseTimeUTC, activeDay === 'all') : 'Non-weekly');
-        const initialCountdown = isCompleted
-          ? { text: 'Completed', isNow: false }
-          : (isRest ? { text: 'Resting', isNow: false } : formatCountdown(nextTs));
-
         const tagsHtml = (show.tags || [])
           .map(tag => `<span class="tag-pill">${escapeHtml(tag)}</span>`)
           .join('');
@@ -1046,7 +1042,7 @@ document.addEventListener('DOMContentLoaded', () => {
           badgeHtml = `
             <span class="schedule-countdown-badge completed-badge">
               <i data-lucide="check-circle-2" aria-hidden="true"></i>
-              <span>Completed</span>
+              <span>Finished</span>
             </span>
           `;
         } else if (isRest) {
@@ -1064,6 +1060,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </span>
           `;
         } else {
+          const initialCountdown = formatCountdown(nextTs);
           badgeHtml = `
             <span class="schedule-countdown-badge ${initialCountdown.isNow ? 'releasing-now' : ''}" data-target-timestamp="${nextTs || ''}">
               <i data-lucide="clock" aria-hidden="true"></i>
@@ -1082,13 +1079,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         card.innerHTML = `
           <div class="schedule-top-row">
-            <div class="schedule-time-box">
+            ${isCompleted ? '' : `<div class="schedule-time-box">
               <div class="schedule-local-time">
                 <i data-lucide="${isRest ? 'coffee' : 'clock-3'}" aria-hidden="true"></i>
                 <span>${escapeHtml(localTimeFormatted)}</span>
               </div>
               ${(show.releaseTimeUTC && !isRest) ? `<span class="schedule-utc-time">${escapeHtml(utcDayShort + show.releaseTimeUTC)} UTC</span>` : ''}
-            </div>
+            </div>`}
             ${badgeHtml}
           </div>
 
